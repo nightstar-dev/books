@@ -26,3 +26,5 @@ No license has been selected yet.
 ## Portfolio preparation
 
 See [project scope and acceptance criteria](docs/PROJECT_SCOPE.md). A documentation-only CI check validates readable UTF-8 files; application tests are not possible until the real source is available.
+
+See the [source recovery checklist](docs/SOURCE_RECOVERY.md) before adding the original application.
