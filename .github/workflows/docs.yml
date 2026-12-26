@@ -1,0 +1,20 @@
+name: Books documentation check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate README encoding
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          for name in ('README.md','docs/PROJECT_SCOPE.md'):
+              text = Path(name).read_text(encoding='utf-8')
+              assert text.strip() and '\x00' not in text, name
+          PY
